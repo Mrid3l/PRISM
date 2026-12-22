@@ -1,0 +1,2683 @@
+.nl-app {
+  --nl-bg: #111318;
+  --nl-panel: #191c23;
+  --nl-panel-light: #20242d;
+  --nl-border: rgba(255,255,255,.09);
+  --nl-text: #f0f1eb;
+  --nl-muted: #9296a0;
+  --nl-lime: #d9ff43;
+  min-height: 100vh;
+  background: var(--nl-bg);
+  color: var(--nl-text);
+  font-family: "Space Grotesk", sans-serif;
+  display: flex;
+}
+
+.nl-app * {
+  box-sizing: border-box;
+}
+
+.nl-sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 19px 20px;
+  border-right: 1px solid var(--nl-border);
+  background: #14161c;
+  z-index: 20;
+}
+
+.nl-brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--nl-text);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nl-brand > span:not(.nl-brand-icon) {
+  color: var(--nl-lime);
+}
+
+.nl-brand b {
+  color: var(--nl-lime);
+}
+
+.nl-brand-icon {
+  width: 34px;
+  height: 34px;
+  margin-right: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--nl-lime);
+  background: rgba(217,255,67,.1);
+  border: 1px solid rgba(217,255,67,.2);
+  border-radius: 9px;
+}
+
+.nl-side-label,
+.nl-eyebrow {
+  color: #858a95;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.nl-side-label {
+  margin: 55px 0 15px 10px;
+}
+
+.nl-navigation {
+  display: grid;
+  gap: 7px;
+}
+
+.nl-nav-item {
+  min-height: 46px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a6a9b1;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.nl-nav-item:hover {
+  background: rgba(255,255,255,.045);
+  color: white;
+}
+
+.nl-nav-item.active {
+  color: var(--nl-lime);
+  background: rgba(217,255,67,.075);
+  border-color: rgba(217,255,67,.13);
+}
+
+.nl-nav-item small {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(217,255,67,.13);
+  color: var(--nl-lime);
+  font-size: 10px;
+}
+
+.nl-sidebar-bottom {
+  margin-top: auto;
+}
+
+.nl-sidebar-note {
+  padding: 17px;
+  margin-bottom: 20px;
+  border: 1px solid var(--nl-border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.nl-sidebar-note svg {
+  color: var(--nl-lime);
+  margin-bottom: 13px;
+}
+
+.nl-sidebar-note strong {
+  display: block;
+  font-size: 12px;
+}
+
+.nl-sidebar-note p {
+  color: var(--nl-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+
+.nl-back-home {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 8px;
+  color: var(--nl-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.nl-back-home:hover {
+  color: var(--nl-lime);
+}
+
+.nl-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.nl-topbar {
+  height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--nl-border);
+}
+
+.nl-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #858a95;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.nl-breadcrumb svg {
+  color: var(--nl-lime);
+}
+
+.nl-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nl-prototype-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aeb2ba;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.nl-prototype-label span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nl-lime);
+  box-shadow: 0 0 10px rgba(217,255,67,.5);
+}
+
+.nl-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nl-lime);
+  color: #111318;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nl-content {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 58px 5% 25px;
+}
+
+.nl-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 37px;
+}
+
+.nl-page-heading h1 {
+  margin: 13px 0 8px;
+  font-size: clamp(34px, 4vw, 49px);
+  letter-spacing: -2.5px;
+  line-height: 1.08;
+}
+
+.nl-page-heading p {
+  color: var(--nl-muted);
+  font-size: 13px;
+}
+
+.nl-primary-button,
+.nl-secondary-button {
+  min-height: 44px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--nl-lime);
+  border-radius: 6px;
+  background: var(--nl-lime);
+  color: #14160f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.nl-primary-button:hover {
+  background: #e8ff8c;
+  transform: translateY(-2px);
+}
+
+.nl-secondary-button {
+  color: var(--nl-lime);
+  background: transparent;
+  border-color: rgba(217,255,67,.35);
+}
+
+.nl-secondary-button:hover {
+  background: rgba(217,255,67,.08);
+}
+
+.nl-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.nl-stat-card {
+  padding: 21px;
+  min-height: 143px;
+  border: 1px solid var(--nl-border);
+  border-radius: 9px;
+  background: var(--nl-panel);
+}
+
+.nl-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9296a0;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.nl-stat-top svg {
+  color: var(--nl-lime);
+}
+
+.nl-stat-card > strong {
+  display: block;
+  margin-top: 15px;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.nl-stat-card > p {
+  margin: 3px 0 0;
+  color: var(--nl-muted);
+  font-size: 11px;
+}
+
+.nl-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.nl-panel {
+  padding: 24px;
+  border: 1px solid var(--nl-border);
+  border-radius: 9px;
+  background: var(--nl-panel);
+}
+
+.nl-panel-heading,
+.nl-library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.nl-panel-heading h2,
+.nl-library-toolbar h2 {
+  margin: 7px 0 0;
+  font-size: 19px;
+  letter-spacing: -.6px;
+}
+
+.nl-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--nl-lime);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nl-task-item {
+  width: 100%;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--nl-border);
+  background: transparent;
+  color: var(--nl-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-task-item > svg {
+  margin-left: auto;
+  color: #858a95;
+}
+
+.nl-task-item.done > svg {
+  color: var(--nl-lime);
+}
+
+.nl-task-circle {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #626773;
+  border-radius: 50%;
+  color: #111318;
+}
+
+.nl-task-item.done .nl-task-circle {
+  border-color: var(--nl-lime);
+  background: var(--nl-lime);
+}
+
+.nl-task-text {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.nl-task-text strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nl-task-text small {
+  color: var(--nl-muted);
+  font-size: 10px;
+}
+
+.nl-task-item.done .nl-task-text strong {
+  color: #888d97;
+  text-decoration: line-through;
+}
+
+.nl-notice-item {
+  width: 100%;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--nl-border);
+  background: transparent;
+  color: var(--nl-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-notice-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,255,67,.15);
+  border-radius: 7px;
+  background: rgba(217,255,67,.07);
+  color: var(--nl-lime);
+}
+
+.nl-notice-item > span:nth-child(2) {
+  display: grid;
+  gap: 5px;
+}
+
+.nl-notice-item strong {
+  font-size: 12px;
+}
+
+.nl-notice-item small {
+  color: var(--nl-muted);
+  font-size: 10px;
+}
+
+.nl-notice-item > svg {
+  margin-left: auto;
+  color: var(--nl-muted);
+}
+
+.nl-upload-banner {
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid rgba(217,255,67,.18);
+  border-radius: 9px;
+  background: linear-gradient(110deg, rgba(217,255,67,.075), rgba(217,255,67,.015));
+}
+
+.nl-upload-symbol {
+  width: 51px;
+  height: 51px;
+  min-width: 51px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,255,67,.2);
+  border-radius: 9px;
+  color: var(--nl-lime);
+}
+
+.nl-upload-banner h2 {
+  margin: 6px 0;
+  font-size: 18px;
+}
+
+.nl-upload-banner p {
+  margin: 0;
+  color: var(--nl-muted);
+  font-size: 11px;
+}
+
+.nl-upload-banner .nl-secondary-button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.nl-library-panel {
+  min-height: 350px;
+}
+
+.nl-library-toolbar {
+  align-items: flex-end;
+  margin-bottom: 25px;
+}
+
+.nl-search {
+  width: min(290px, 100%);
+  min-height: 40px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--nl-border);
+  border-radius: 6px;
+  color: var(--nl-muted);
+}
+
+.nl-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--nl-text);
+  font: inherit;
+  font-size: 11px;
+}
+
+.nl-search input::placeholder {
+  color: #747985;
+}
+
+.nl-notice-list {
+  border-top: 1px solid var(--nl-border);
+}
+
+.nl-library-notice {
+  padding: 20px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid var(--nl-border);
+}
+
+.nl-library-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,255,67,.15);
+  border-radius: 8px;
+  color: var(--nl-lime);
+  background: rgba(217,255,67,.06);
+}
+
+.nl-library-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.nl-library-meta {
+  display: flex;
+  gap: 14px;
+  color: #858a95;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .8px;
+}
+
+.nl-library-copy h3 {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.nl-library-copy p {
+  margin: 0;
+  max-width: 800px;
+  color: var(--nl-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.nl-notice-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.nl-notice-actions button,
+.nl-modal-heading > button {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--nl-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nl-muted);
+  cursor: pointer;
+}
+
+.nl-notice-actions button:hover,
+.nl-modal-heading > button:hover {
+  color: var(--nl-lime);
+  border-color: rgba(217,255,67,.3);
+}
+
+.nl-empty-state {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--nl-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.nl-empty-state svg {
+  color: var(--nl-lime);
+}
+
+.nl-empty-state p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.nl-task-count {
+  color: var(--nl-lime);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.nl-progress-track {
+  height: 5px;
+  margin: 0 0 15px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #30343e;
+}
+
+.nl-progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nl-lime);
+  transition: width .3s ease;
+}
+
+.nl-full-task {
+  padding: 19px 5px;
+}
+
+.nl-task-status {
+  margin-left: auto;
+  color: var(--nl-muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.nl-full-task.done .nl-task-status {
+  color: var(--nl-lime);
+}
+
+.nl-date-list {
+  border-top: 1px solid var(--nl-border);
+}
+
+.nl-date-item {
+  min-height: 85px;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-bottom: 1px solid var(--nl-border);
+}
+
+.nl-date-box {
+  width: 51px;
+  height: 54px;
+  min-width: 51px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(217,255,67,.2);
+  border-radius: 7px;
+  background: rgba(217,255,67,.06);
+}
+
+.nl-date-box strong {
+  color: var(--nl-lime);
+  font-size: 19px;
+}
+
+.nl-date-box span {
+  color: var(--nl-muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.nl-date-item > div:nth-child(2) {
+  flex: 1;
+}
+
+.nl-date-item > div:nth-child(2) strong {
+  font-size: 12px;
+}
+
+.nl-date-item p {
+  margin: 6px 0 0;
+  color: var(--nl-muted);
+  font-size: 10px;
+}
+
+.nl-date-tag {
+  color: var(--nl-lime);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.nl-date-tag.event {
+  color: #ff987d;
+}
+
+.nl-demo-note {
+  margin-top: 18px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid rgba(255,190,90,.15);
+  border-radius: 6px;
+  background: rgba(255,190,90,.045);
+  color: #bcb5a7;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.nl-demo-note svg {
+  min-width: 15px;
+  color: #e5b66e;
+}
+
+.nl-workspace-footer {
+  padding: 35px 0 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #727782;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+.nl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: rgba(0,0,0,.76);
+  backdrop-filter: blur(8px);
+}
+
+.nl-add-modal {
+  width: min(590px, 100%);
+  max-height: 92vh;
+  padding: 27px;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: #191c23;
+  box-shadow: 0 25px 100px rgba(0,0,0,.5);
+}
+
+.nl-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.nl-modal-heading h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+
+.nl-file-upload {
+  width: 100%;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed rgba(217,255,67,.35);
+  border-radius: 8px;
+  background: rgba(217,255,67,.035);
+  color: var(--nl-lime);
+  cursor: pointer;
+}
+
+.nl-file-upload strong {
+  font-size: 12px;
+}
+
+.nl-file-upload span {
+  color: var(--nl-muted);
+  font-size: 10px;
+}
+
+.nl-form-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: #858a95;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.nl-form-divider::before,
+.nl-form-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nl-border);
+}
+
+.nl-form-label {
+  display: grid;
+  gap: 9px;
+  margin: 17px 0;
+  color: #a4a8b0;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.nl-form-label input,
+.nl-form-label textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--nl-border);
+  border-radius: 6px;
+  outline: none;
+  background: #111318;
+  color: var(--nl-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  resize: vertical;
+}
+
+.nl-form-label input:focus,
+.nl-form-label textarea:focus {
+  border-color: rgba(217,255,67,.5);
+}
+
+.nl-form-label input::placeholder,
+.nl-form-label textarea::placeholder {
+  color: #696e78;
+}
+
+.nl-form-message {
+  color: #ff987d;
+  font-size: 11px;
+}
+
+.nl-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.nl-cancel-button {
+  padding: 0 17px;
+  border: 1px solid var(--nl-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nl-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nl-mobile-menu,
+.nl-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .nl-sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .nl-stat-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .nl-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .nl-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 270px;
+    min-width: 270px;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    z-index: 120;
+  }
+
+  .nl-sidebar.nl-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .nl-mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: block;
+    border: 0;
+    background: rgba(0,0,0,.65);
+  }
+
+  .nl-mobile-menu {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--nl-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--nl-text);
+  }
+
+  .nl-topbar {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .nl-content {
+    padding: 35px 18px 20px;
+  }
+
+  .nl-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 25px;
+  }
+
+  .nl-page-heading h1 {
+    font-size: 36px;
+  }
+
+  .nl-stat-grid {
+    gap: 10px;
+  }
+
+  .nl-stat-card {
+    padding: 15px;
+    min-height: 125px;
+  }
+
+  .nl-stat-top {
+    font-size: 8px;
+  }
+
+  .nl-stat-card > strong {
+    font-size: 28px;
+  }
+
+  .nl-panel {
+    padding: 17px;
+  }
+
+  .nl-upload-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .nl-upload-banner > div:nth-child(2) {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .nl-upload-banner .nl-secondary-button {
+    width: 100%;
+    margin: 0;
+  }
+
+  .nl-library-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nl-search {
+    width: 100%;
+  }
+
+  .nl-library-notice {
+    flex-wrap: wrap;
+  }
+
+  .nl-notice-actions {
+    margin-left: auto;
+  }
+
+  .nl-workspace-footer {
+    flex-direction: column;
+  }
+
+  .nl-date-item {
+    gap: 10px;
+  }
+
+  .nl-date-tag {
+    font-size: 8px;
+  }
+
+  .nl-add-modal {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .nl-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nl-breadcrumb {
+    font-size: 8px;
+  }
+
+  .nl-prototype-label {
+    display: none;
+  }
+}
+
+/* =========================================
+   NOTICELENS AI ANALYSIS
+========================================= */
+
+.nl-ai-analyse-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+  gap: 9px;
+}
+
+.nl-ai-results {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(120, 130, 150, 0.22);
+  border-radius: 14px;
+  background: rgba(120, 130, 150, 0.045);
+  color: inherit;
+}
+
+.nl-ai-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nl-ai-results-heading h3 {
+  margin: 5px 0 0;
+}
+
+.nl-ai-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.nl-ai-summary {
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(120, 130, 150, 0.09);
+}
+
+.nl-ai-summary p {
+  margin: 8px 0 0;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.nl-ai-section {
+  margin-top: 22px;
+}
+
+.nl-ai-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.nl-ai-section-description {
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.nl-ai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nl-ai-tags span {
+  padding: 7px 11px;
+  border: 1px solid rgba(120, 130, 150, 0.25);
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.nl-ai-result-item {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(120, 130, 150, 0.18);
+}
+
+.nl-ai-result-item:last-child {
+  border-bottom: none;
+}
+
+.nl-ai-result-item strong {
+  display: block;
+  font-size: 13px;
+}
+
+.nl-ai-result-item > p {
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.nl-ai-evidence {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid currentColor;
+  background: rgba(120, 130, 150, 0.07);
+  border-radius: 0 7px 7px 0;
+}
+
+.nl-ai-evidence span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.65;
+}
+
+.nl-ai-evidence p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.nl-ai-warning {
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.nl-ai-select-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(120, 130, 150, 0.18);
+  cursor: pointer;
+}
+
+.nl-ai-select-task > input {
+  margin-top: 4px;
+  accent-color: currentColor;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.nl-ai-task-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.nl-ai-task-copy > strong,
+.nl-ai-task-copy > small {
+  display: block;
+}
+
+.nl-ai-task-copy > small {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.nl-ai-uncertainties {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(190, 140, 60, 0.35);
+}
+
+.nl-ai-disclaimer {
+  margin: 18px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.65;
+}
+
+.nl-saved-analysis {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid rgba(120, 130, 150, 0.25);
+  border-radius: 9px;
+}
+
+.nl-saved-analysis summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.nl-saved-analysis summary::-webkit-details-marker {
+  display: none;
+}
+
+.nl-saved-analysis[open] summary {
+  margin-bottom: 15px;
+}
+
+.nl-saved-analysis .nl-ai-section {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .nl-ai-results {
+    padding: 14px;
+  }
+
+  .nl-ai-results-heading {
+    align-items: flex-start;
+  }
+}
+
+.nl-workspace-mode-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 18px 0 2px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  background: rgba(255,255,255,.025);
+}
+
+.nl-workspace-mode-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #9296a0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nl-workspace-mode-switch button.is-active {
+  background: #f0f1eb;
+  color: #111318;
+}
+
+/* =========================================
+   PRISM WORKSPACE — BRAND TRANSFORMATION
+========================================= */
+
+.nl-app {
+  --nl-bg: #080b13;
+  --nl-panel: #111725;
+  --nl-panel-light: #182136;
+  --nl-border: rgba(173, 177, 255, 0.13);
+  --nl-text: #f4f5ff;
+  --nl-muted: #929bb4;
+  --nl-lime: #a99aff;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(111, 92, 230, 0.13),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 5% 80%,
+      rgba(50, 119, 210, 0.08),
+      transparent 35%
+    ),
+    #080b13;
+  color: var(--nl-text);
+}
+
+/* Sidebar */
+
+.nl-app .nl-sidebar {
+  background: rgba(10, 14, 26, 0.96);
+  border-right: 1px solid rgba(173, 177, 255, 0.12);
+  backdrop-filter: blur(24px);
+}
+
+.nl-app .nl-brand {
+  text-decoration: none;
+  gap: 12px;
+}
+
+.nl-app .nl-brand-icon.prism-workspace-mark {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  color: #c4b8ff;
+  background: linear-gradient(
+    145deg,
+    rgba(147, 119, 255, 0.19),
+    rgba(73, 137, 255, 0.12)
+  );
+  border: 1px solid rgba(174, 158, 255, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(123, 103, 255, 0.13);
+}
+
+.nl-app .prism-workspace-mark svg {
+  width: 27px;
+  height: 27px;
+}
+
+.nl-app .prism-workspace-wordmark {
+  color: #f5f4ff;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 3px;
+}
+
+.nl-app .prism-workspace-wordmark span {
+  color: #a99aff;
+}
+
+/* Navigation */
+
+.nl-app .nl-nav-item {
+  color: #929bb4;
+  border: 1px solid transparent;
+  transition: 0.25s ease;
+}
+
+.nl-app .nl-nav-item:hover {
+  color: #ffffff;
+  background: rgba(145, 126, 255, 0.08);
+}
+
+.nl-app .nl-nav-item.active {
+  color: #e3dcff;
+  background: linear-gradient(
+    110deg,
+    rgba(139, 112, 255, 0.19),
+    rgba(86, 133, 255, 0.09)
+  );
+  border-color: rgba(166, 148, 255, 0.2);
+  box-shadow: inset 3px 0 #a99aff;
+}
+
+/* Main content */
+
+.nl-app .nl-main {
+  background: transparent;
+}
+
+.nl-app .nl-topbar {
+  background: rgba(8, 11, 19, 0.72);
+  border-bottom: 1px solid rgba(173, 177, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.nl-app .nl-breadcrumb {
+  color: #c1c8dd;
+}
+
+.nl-app .nl-eyebrow,
+.nl-app .nl-side-label {
+  color: #a99aff;
+  letter-spacing: 1.8px;
+}
+
+.nl-app .nl-page-heading h1 {
+  color: #f5f5ff;
+  letter-spacing: -1.5px;
+}
+
+.nl-app .nl-page-heading p {
+  color: #9da7bf;
+}
+
+/* Cards */
+
+.nl-app .nl-stat-card,
+.nl-app .nl-panel,
+.nl-app .nl-notice-item,
+.nl-app .nl-task-item,
+.nl-app .nl-library-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 33, 53, 0.88),
+    rgba(14, 20, 34, 0.94)
+  );
+  border: 1px solid rgba(170, 165, 255, 0.12);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+}
+
+.nl-app .nl-stat-card:hover,
+.nl-app .nl-notice-item:hover {
+  border-color: rgba(169, 154, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+
+.nl-app .nl-primary-button {
+  color: #ffffff;
+  background: linear-gradient(
+    110deg,
+    #9279fa,
+    #648af5 65%,
+    #63b8ed
+  );
+  border: 1px solid rgba(210, 204, 255, 0.2);
+  box-shadow:
+    0 8px 30px rgba(106, 100, 226, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.25);
+  transition: 0.25s ease;
+}
+
+.nl-app .nl-primary-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(106, 100, 226, 0.3);
+}
+
+.nl-app .nl-secondary-button {
+  color: #c6c5e6;
+  border-color: rgba(169, 154, 255, 0.22);
+}
+
+.nl-app .nl-secondary-button:hover {
+  background: rgba(145, 126, 255, 0.1);
+}
+
+/* Status and icons */
+
+.nl-app .nl-stat-top svg,
+.nl-app .nl-panel-heading > svg,
+.nl-app .nl-notice-icon svg {
+  color: #b5a5ff;
+}
+
+.nl-app .nl-avatar {
+  color: #ffffff;
+  background: linear-gradient(135deg, #9279fa, #568fe8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nl-app .nl-prototype-label {
+  color: #a9b2ca;
+}
+
+.nl-app .nl-prototype-label > span {
+  background: #7ccebd;
+  box-shadow: 0 0 12px rgba(124, 206, 189, 0.55);
+}
+
+/* Modal */
+
+.nl-app .nl-modal-backdrop {
+  background: rgba(3, 5, 12, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.nl-app .nl-add-modal {
+  background: #111827;
+  border: 1px solid rgba(169, 154, 255, 0.22);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+.nl-app .nl-add-modal input,
+.nl-app .nl-add-modal textarea {
+  color: #f5f5ff;
+  background: #0b1120;
+  border-color: rgba(169, 154, 255, 0.18);
+}
+
+.nl-app .nl-add-modal input:focus,
+.nl-app .nl-add-modal textarea:focus {
+  border-color: #a99aff;
+  box-shadow: 0 0 0 3px rgba(169, 154, 255, 0.1);
+}
+
+/* Footer */
+
+.nl-app .nl-workspace-footer {
+  border-top-color: rgba(169, 154, 255, 0.12);
+  color: #818ba5;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .nl-app .nl-sidebar {
+    background: #0b1020;
+  }
+
+  .nl-app .nl-topbar {
+    background: rgba(8, 11, 19, 0.94);
+  }
+}
+
+/* =========================================
+   PRISM — MONOCHROME DESIGN SYSTEM
+   Black / White / Neutral Grey
+========================================= */
+
+.nl-app {
+  --nl-bg: #090909 !important;
+  --nl-panel: #111111 !important;
+  --nl-panel-light: #191919 !important;
+  --nl-border: rgba(255, 255, 255, 0.10) !important;
+  --nl-text: #f5f5f5 !important;
+  --nl-muted: #929292 !important;
+  --nl-lime: #ffffff !important;
+
+  background: #090909 !important;
+  color: #f5f5f5 !important;
+}
+
+.nl-app,
+.nl-app .nl-main,
+.nl-app .nl-content {
+  background-color: #090909 !important;
+}
+
+.nl-app .nl-sidebar {
+  background: #0b0b0b !important;
+  border-right: 1px solid #242424 !important;
+}
+
+.nl-app .nl-topbar {
+  background: rgba(9, 9, 9, 0.94) !important;
+  border-bottom: 1px solid #242424 !important;
+}
+
+.nl-app .nl-brand-icon,
+.nl-app .prism-workspace-mark {
+  color: #ffffff !important;
+  background: #171717 !important;
+  border: 1px solid #383838 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .prism-workspace-wordmark {
+  color: #ffffff !important;
+}
+
+.nl-app .prism-workspace-wordmark span {
+  color: #a5a5a5 !important;
+}
+
+.nl-app .nl-page-heading h1,
+.nl-app .nl-panel h2,
+.nl-app .nl-stat-card strong,
+.nl-app .nl-library-copy h3 {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-eyebrow,
+.nl-app .nl-side-label,
+.nl-app .nl-breadcrumb {
+  color: #a3a3a3 !important;
+}
+
+.nl-app p,
+.nl-app small {
+  color: #999999;
+}
+
+.nl-app .nl-nav-item {
+  color: #999999 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-nav-item:hover {
+  color: #ffffff !important;
+  background: #181818 !important;
+}
+
+.nl-app .nl-nav-item.active {
+  color: #ffffff !important;
+  background: #202020 !important;
+  border-color: #393939 !important;
+  box-shadow: inset 3px 0 #ffffff !important;
+}
+
+.nl-app .nl-stat-card,
+.nl-app .nl-panel,
+.nl-app .nl-notice-item,
+.nl-app .nl-task-item,
+.nl-app .nl-library-panel,
+.nl-app .nl-library-notice {
+  background: #111111 !important;
+  border: 1px solid #292929 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-stat-card:hover,
+.nl-app .nl-notice-item:hover {
+  background: #191919 !important;
+  border-color: #555555 !important;
+}
+
+.nl-app .nl-primary-button {
+  color: #090909 !important;
+  background: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-primary-button:hover {
+  color: #ffffff !important;
+  background: #222222 !important;
+  border-color: #777777 !important;
+}
+
+.nl-app .nl-secondary-button,
+.nl-app .nl-text-link {
+  color: #eeeeee !important;
+  background: transparent !important;
+  border-color: #444444 !important;
+}
+
+.nl-app .nl-secondary-button:hover {
+  background: #202020 !important;
+}
+
+.nl-app input,
+.nl-app textarea,
+.nl-app select {
+  color: #ffffff !important;
+  background: #101010 !important;
+  border-color: #383838 !important;
+}
+
+.nl-app input:focus,
+.nl-app textarea:focus,
+.nl-app select:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.08) !important;
+}
+
+.nl-app .nl-progress-track {
+  background: #292929 !important;
+}
+
+.nl-app .nl-progress-track > div {
+  background: #ffffff !important;
+}
+
+.nl-app .nl-task-circle {
+  border-color: #888888 !important;
+}
+
+.nl-app .nl-stat-top svg,
+.nl-app .nl-panel-heading > svg,
+.nl-app .nl-notice-icon svg {
+  color: #dddddd !important;
+}
+
+.nl-app .nl-avatar {
+  color: #090909 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.nl-app .nl-modal-backdrop {
+  background: rgba(0,0,0,.82) !important;
+}
+
+.nl-app .nl-add-modal {
+  background: #111111 !important;
+  border: 1px solid #383838 !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.65) !important;
+}
+
+/* =========================================
+   EDUCATION / BUSINESS MODE SWITCH
+========================================= */
+
+.nl-app .prism-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nl-app .prism-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  gap: 3px;
+  background: #111111;
+  border: 1px solid #343434;
+  border-radius: 10px;
+}
+
+.nl-app .prism-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #929292;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.nl-app .prism-mode-switch button:hover {
+  color: #ffffff;
+  background: #222222;
+}
+
+.nl-app .prism-mode-switch button.active {
+  color: #080808;
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.nl-app .prism-mode-switch button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.nl-app .nl-workspace-footer {
+  color: #777777 !important;
+  border-top-color: #292929 !important;
+}
+
+@media (max-width: 850px) {
+  .nl-app .nl-heading-actions {
+    width: 100%;
+  }
+
+  .nl-app .prism-heading-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .nl-app .prism-heading-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nl-app .prism-mode-switch {
+    width: 100%;
+  }
+
+  .nl-app .prism-mode-switch button {
+    flex: 1;
+  }
+}
+
+/* PRISM MODE BAR */
+
+.prism-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 14px 0 22px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  margin-bottom: 28px;
+}
+
+.prism-mode-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prism-mode-caption strong {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.prism-mode-caption span {
+  color: #888;
+  font-size: 11px;
+}
+
+.prism-mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: #111;
+  border: 1px solid #303030;
+  border-radius: 9px;
+}
+
+.prism-mode-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  padding: 10px 14px;
+  color: #999;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.prism-mode-switch button:hover {
+  color: #fff;
+  background: #202020;
+}
+
+.prism-mode-switch button.active {
+  color: #080808;
+  background: #fff;
+  border-color: #fff;
+}
+
+@media(max-width:600px) {
+  .prism-mode-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .prism-mode-switch {
+    width: 100%;
+  }
+
+  .prism-mode-switch button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* PRISM MONOCHROME TASK INDICATORS */
+
+.nl-app .nl-nav-item small,
+.nl-app .nl-task-count {
+  color: #080808 !important;
+  background: #fff !important;
+  border: 1px solid #fff !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-task-circle {
+  color: #fff !important;
+  background: transparent !important;
+  border: 1px solid #777 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-task-item.done .nl-task-circle {
+  color: #080808 !important;
+  background: #fff !important;
+  border-color: #fff !important;
+}
+
+.nl-app .nl-task-item > svg {
+  color: #aaa !important;
+}
+
+.nl-app .nl-task-item.done > svg {
+  color: #fff !important;
+}
+
+.nl-app .nl-task-status {
+  color: #bbb !important;
+  background: #191919 !important;
+  border: 1px solid #393939 !important;
+}
+
+.nl-app .nl-progress-track {
+  background: #292929 !important;
+}
+
+.nl-app .nl-progress-track > div {
+  background: #fff !important;
+}
+
+/* =========================================
+   PRISM — GLOBAL MONOCHROME ICON SYSTEM
+   Applies to Education and Business
+========================================= */
+
+.nl-app {
+  --nl-icon: #f2f2f2;
+  --nl-icon-muted: #a1a1a1;
+  --nl-icon-background: #202020;
+  --nl-icon-border: #383838;
+  --nl-accent: #ffffff;
+  --nl-success: #d4d4d4;
+  --nl-warning: #bdbdbd;
+}
+
+/* All Lucide icons */
+.nl-app svg {
+  color: var(--nl-icon-muted);
+  stroke: currentColor;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+/* Headings and dashboard section icons */
+.nl-app .nl-panel-heading > svg,
+.nl-app .nl-stat-top > svg {
+  color: var(--nl-icon);
+}
+
+/* Recent documents */
+.nl-app .nl-notice-icon,
+.nl-app .nl-library-icon {
+  color: var(--nl-icon);
+  background: var(--nl-icon-background);
+  border: 1px solid var(--nl-icon-border);
+  box-shadow: none;
+}
+
+.nl-app .nl-notice-icon svg,
+.nl-app .nl-library-icon svg {
+  color: var(--nl-icon);
+}
+
+/* Upload banner and upload icon */
+.nl-app .nl-upload-symbol {
+  color: var(--nl-icon);
+  background: #202020;
+  border: 1px solid #383838;
+  box-shadow: none;
+}
+
+.nl-app .nl-upload-symbol svg {
+  color: #ffffff;
+}
+
+/* =========================================
+   UPCOMING DEADLINES & UPCOMING EVENTS
+========================================= */
+
+/* Remove coloured icon treatments */
+.nl-app .nl-deadline-icon,
+.nl-app .nl-event-icon,
+.nl-app .nl-upcoming-icon,
+.nl-app .nl-upcoming-deadline-icon,
+.nl-app .nl-upcoming-event-icon,
+.nl-app .nl-deadline-symbol,
+.nl-app .nl-event-symbol {
+  color: #f2f2f2 !important;
+  background: #202020 !important;
+  border: 1px solid #383838 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep their SVGs monochrome */
+.nl-app .nl-deadline-icon svg,
+.nl-app .nl-event-icon svg,
+.nl-app .nl-upcoming-icon svg,
+.nl-app .nl-upcoming-deadline-icon svg,
+.nl-app .nl-upcoming-event-icon svg,
+.nl-app .nl-deadline-symbol svg,
+.nl-app .nl-event-symbol svg {
+  color: #f2f2f2 !important;
+  stroke: currentColor !important;
+}
+
+/* Remove the strange outline/ring around event icons */
+.nl-app .nl-event-icon::before,
+.nl-app .nl-event-icon::after,
+.nl-app .nl-upcoming-event-icon::before,
+.nl-app .nl-upcoming-event-icon::after,
+.nl-app .nl-event-symbol::before,
+.nl-app .nl-event-symbol::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   CALENDAR — MONOCHROME
+========================================= */
+
+.nl-app .nl-calendar svg,
+.nl-app .nl-calendar-icon svg,
+.nl-app .nl-calendar-day svg,
+.nl-app .nl-calendar-event svg {
+  color: #d4d4d4 !important;
+  stroke: currentColor !important;
+}
+
+.nl-app .nl-calendar-dot,
+.nl-app .nl-calendar-marker,
+.nl-app .nl-calendar-indicator,
+.nl-app .nl-calendar-event-dot {
+  background: #bdbdbd !important;
+  border-color: #bdbdbd !important;
+  box-shadow: none !important;
+}
+
+/* Calendar selected and current dates */
+.nl-app .nl-calendar-day.active,
+.nl-app .nl-calendar-day.selected,
+.nl-app .nl-calendar-day.today {
+  color: #ffffff !important;
+  background: #292929 !important;
+  border-color: #666666 !important;
+}
+
+/* =========================================
+   TASKS — BLACK, WHITE & GREY ONLY
+========================================= */
+
+.nl-app .nl-task-circle {
+  color: #ffffff !important;
+  background: #202020 !important;
+  border: 1px solid #777777 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-task-circle svg,
+.nl-app .nl-task-item > svg {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-task-count,
+.nl-app .nl-nav-item small,
+.nl-app .nl-task-status {
+  color: #ffffff !important;
+  background: #292929 !important;
+  border: 1px solid #555555 !important;
+  box-shadow: none !important;
+}
+
+/* Progress indicator */
+.nl-app .nl-progress-track > div {
+  background: #d4d4d4 !important;
+}
+
+/* Remove old coloured states */
+.nl-app .done,
+.nl-app .active,
+.nl-app .completed {
+  --nl-accent: #ffffff;
+}
+
+/* =========================================
+   REMOVE COLOURED ICON BACKGROUNDS
+========================================= */
+
+.nl-app .nl-stat-top svg,
+.nl-app .nl-panel-heading svg,
+.nl-app .nl-empty-state svg,
+.nl-app .nl-sidebar-note svg,
+.nl-app .nl-navigation svg,
+.nl-app .nl-nav-item svg {
+  filter: none !important;
+}
+
+/* Consistent hover treatment */
+.nl-app button:hover svg {
+  color: #ffffff;
+}
+
+/* =====================================================
+   PRISM FINAL THEME — STRICT BLACK / WHITE / GREY
+   Overrides all previous theme declarations.
+   Applies to Education and Business.
+===================================================== */
+
+.nl-app {
+  --nl-bg: #090909 !important;
+  --nl-panel: #111111 !important;
+  --nl-panel-light: #191919 !important;
+  --nl-border: rgba(255,255,255,.11) !important;
+  --nl-text: #f5f5f5 !important;
+  --nl-muted: #999999 !important;
+  --nl-lime: #ffffff !important;
+
+  --nl-icon: #eeeeee;
+  --nl-icon-muted: #aaaaaa;
+  --nl-icon-background: #1c1c1c;
+  --nl-icon-border: #383838;
+
+  background: #090909 !important;
+  color: #f5f5f5 !important;
+}
+
+/* GLOBAL ICON COLOURS */
+.nl-app svg {
+  color: #bdbdbd !important;
+  stroke: currentColor !important;
+  filter: grayscale(1) !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-brand-icon svg,
+.nl-app .prism-workspace-mark svg,
+.nl-app .nl-panel-heading svg,
+.nl-app .nl-stat-top svg {
+  color: #ffffff !important;
+}
+
+/* BRAND */
+.nl-app .nl-brand > span:not(.nl-brand-icon),
+.nl-app .nl-brand b {
+  color: #ffffff !important;
+}
+
+.nl-app .prism-workspace-wordmark,
+.nl-app .prism-workspace-wordmark span {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-brand-icon,
+.nl-app .prism-workspace-mark {
+  color: #ffffff !important;
+  background: #191919 !important;
+  border: 1px solid #383838 !important;
+  box-shadow: none !important;
+}
+
+/* SIDEBAR */
+.nl-app .nl-sidebar {
+  background: #0b0b0b !important;
+  border-color: #292929 !important;
+}
+
+.nl-app .nl-sidebar-note svg {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-back-home:hover {
+  color: #ffffff !important;
+}
+
+/* NAVIGATION */
+.nl-app .nl-nav-item {
+  color: #999999 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-nav-item:hover {
+  color: #ffffff !important;
+  background: #191919 !important;
+}
+
+.nl-app .nl-nav-item.active {
+  color: #ffffff !important;
+  background: #202020 !important;
+  border-color: #404040 !important;
+  box-shadow: inset 3px 0 #ffffff !important;
+}
+
+.nl-app .nl-nav-item small,
+.nl-app .nl-task-count {
+  color: #ffffff !important;
+  background: #252525 !important;
+  border: 1px solid #484848 !important;
+  box-shadow: none !important;
+}
+
+/* TOP BAR AND STATUS */
+.nl-app .nl-topbar {
+  background: #090909 !important;
+  border-color: #292929 !important;
+}
+
+.nl-app .nl-breadcrumb svg {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-prototype-label span {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-avatar {
+  color: #090909 !important;
+  background: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+/* HEADINGS AND PANELS */
+.nl-app .nl-eyebrow,
+.nl-app .nl-side-label {
+  color: #999999 !important;
+}
+
+.nl-app .nl-page-heading h1,
+.nl-app .nl-panel-heading h2,
+.nl-app .nl-library-toolbar h2 {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-stat-card,
+.nl-app .nl-panel,
+.nl-app .nl-library-panel {
+  background: #111111 !important;
+  border: 1px solid #292929 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-stat-card:hover {
+  border-color: #555555 !important;
+  transform: translateY(-2px);
+}
+
+.nl-app .nl-stat-top svg {
+  color: #ffffff !important;
+}
+
+/* BUTTONS */
+.nl-app .nl-primary-button {
+  color: #080808 !important;
+  background: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-primary-button:hover {
+  color: #ffffff !important;
+  background: #252525 !important;
+  border-color: #777777 !important;
+}
+
+.nl-app .nl-secondary-button,
+.nl-app .nl-text-link {
+  color: #eeeeee !important;
+  background: transparent !important;
+  border-color: #444444 !important;
+}
+
+.nl-app .nl-secondary-button:hover {
+  background: #222222 !important;
+}
+
+.nl-app .nl-notice-actions button:hover,
+.nl-app .nl-modal-heading > button:hover {
+  color: #ffffff !important;
+  border-color: #777777 !important;
+}
+
+/* UPCOMING DEADLINES */
+.nl-app .nl-date-box {
+  background: #1c1c1c !important;
+  border: 1px solid #393939 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-date-box strong {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-date-box span {
+  color: #999999 !important;
+}
+
+.nl-app .nl-date-tag {
+  color: #dddddd !important;
+}
+
+/* UPCOMING EVENTS — REMOVE COLOURED OUTLINES */
+.nl-app .nl-date-tag.event {
+  color: #dddddd !important;
+}
+
+.nl-app .nl-date-item,
+.nl-app .nl-date-list {
+  border-color: #292929 !important;
+}
+
+.nl-app .nl-date-item svg {
+  color: #dddddd !important;
+  filter: grayscale(1) !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-date-item svg::before,
+.nl-app .nl-date-item svg::after {
+  content: none !important;
+}
+
+/* CALENDAR */
+.nl-app .nl-calendar svg,
+.nl-app .nl-calendar-icon svg,
+.nl-app .nl-calendar-day svg,
+.nl-app .nl-calendar-event svg {
+  color: #dddddd !important;
+  stroke: currentColor !important;
+  filter: grayscale(1) !important;
+}
+
+.nl-app .nl-calendar-dot,
+.nl-app .nl-calendar-marker,
+.nl-app .nl-calendar-indicator,
+.nl-app .nl-calendar-event-dot {
+  background: #bdbdbd !important;
+  border-color: #bdbdbd !important;
+  box-shadow: none !important;
+}
+
+/* TASKS */
+.nl-app .nl-task-circle {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid #777777 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-task-item.done .nl-task-circle {
+  color: #090909 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.nl-app .nl-task-item.done .nl-task-circle svg {
+  color: #090909 !important;
+}
+
+.nl-app .nl-task-item > svg {
+  color: #aaaaaa !important;
+}
+
+.nl-app .nl-task-item.done > svg {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-task-status {
+  color: #cccccc !important;
+  background: #191919 !important;
+  border: 1px solid #393939 !important;
+}
+
+.nl-app .nl-progress-track {
+  background: #292929 !important;
+}
+
+.nl-app .nl-progress-track > div {
+  background: #ffffff !important;
+}
+
+/* DOCUMENTS */
+.nl-app .nl-notice-icon,
+.nl-app .nl-library-icon {
+  color: #ffffff !important;
+  background: #1c1c1c !important;
+  border: 1px solid #383838 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-notice-icon svg,
+.nl-app .nl-library-icon svg {
+  color: #ffffff !important;
+}
+
+.nl-app .nl-notice-item,
+.nl-app .nl-library-notice {
+  background: transparent !important;
+  border-color: #292929 !important;
+}
+
+.nl-app .nl-notice-item:hover {
+  background: #171717 !important;
+  border-color: #555555 !important;
+}
+
+/* UPLOAD BANNER */
+.nl-app .nl-upload-banner {
+  background: #111111 !important;
+  border: 1px solid #333333 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-upload-symbol {
+  color: #ffffff !important;
+  background: #202020 !important;
+  border: 1px solid #444444 !important;
+  box-shadow: none !important;
+}
+
+.nl-app .nl-upload-symbol svg {
+  color: #ffffff !important;
+}
+
+/* EMPTY STATES */
+.nl-app .nl-empty-state svg {
+  color: #dddddd !important;
+}
+
+/* DEMO / INFORMATION NOTICE */
+.nl-app .nl-demo-note {
+  color: #bbbbbb !important;
+  background: #171717 !important;
+  border: 1px solid #383838 !important;
+}
+
+.nl-app .nl-demo-note svg {
+  color: #ffffff !important;
+}
+
+/* AI ANALYSIS */
+.nl-app .nl-ai-results,
+.nl-app .nl-ai-summary,
+.nl-app .nl-ai-evidence,
+.nl-app .nl-saved-analysis {
+  background: #151515 !important;
+  border-color: #393939 !important;
+}
+
+.nl-app .nl-ai-tags span {
+  border-color: #484848 !important;
+}
+
+.nl-app .nl-ai-uncertainties {
+  background: #171717 !important;
+  border-color: #555555 !important;
+}
+
+.nl-app .nl-ai-select-task input {
+  accent-color: #ffffff !important;
+}
+
+/* FORM AND MODAL */
+.nl-app .nl-add-modal {
+  background: #111111 !important;
+  border: 1px solid #383838 !important;
+}
+
+.nl-app .nl-file-upload {
+  color: #ffffff !important;
+  background: #171717 !important;
+  border-color: #666666 !important;
+}
+
+.nl-app .nl-form-label input,
+.nl-app .nl-form-label textarea {
+  background: #090909 !important;
+  color: #ffffff !important;
+  border-color: #383838 !important;
+}
+
+.nl-app .nl-form-label input:focus,
+.nl-app .nl-form-label textarea:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.08) !important;
+}
+
+.nl-app .nl-form-message {
+  color: #dddddd !important;
+}
+
+/* MODE SWITCH */
+.nl-app .prism-mode-switch {
+  background: #111111 !important;
+  border-color: #383838 !important;
+}
+
+.nl-app .prism-mode-switch button {
+  color: #aaaaaa !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.nl-app .prism-mode-switch button:hover {
+  color: #ffffff !important;
+  background: #222222 !important;
+}
+
+.nl-app .prism-mode-switch button.active,
+.nl-app .prism-mode-switch button.is-active {
+  color: #080808 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* FOOTER */
+.nl-app .nl-workspace-footer {
+  color: #777777 !important;
+  border-color: #292929 !important;
+}
+
+/* =========================================
+   PRISM — CLEAN WORKSPACE DIVIDERS
+   Remove awkward lines between content rows
+   ========================================= */
+
+/* Remove decorative separators from overview sections */
+.nl-dashboard .nl-panel hr,
+.nl-dashboard .nl-section hr,
+.nl-dashboard .nl-panel-divider {
+  display: none !important;
+}
+
+/* Clean up deadline, event and priority rows */
+.nl-date-item,
+.nl-priority-item,
+.nl-deadline-item,
+.nl-event-item {
+  border-bottom: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove lines created by pseudo-elements */
+.nl-date-item::before,
+.nl-date-item::after,
+.nl-priority-item::before,
+.nl-priority-item::after,
+.nl-deadline-item::before,
+.nl-deadline-item::after,
+.nl-event-item::before,
+.nl-event-item::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove separators between repeated list entries */
+.nl-date-list > *,
+.nl-priority-list > *,
+.nl-deadline-list > *,
+.nl-event-list > * {
+  border-bottom: none !important;
+}
+
+/* Keep spacing clean instead of using divider lines */
+.nl-date-list,
+.nl-priority-list,
+.nl-deadline-list,
+.nl-event-list {
+  gap: 12px;
+}
+
+/* Clean up rows throughout the workspace */
+.nl-task-row,
+.nl-notice-row,
+.nl-document-row,
+.nl-archive-row {
+  border-bottom: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Preserve the main panel/card borders */
+.nl-panel,
+.nl-card {
+  border-bottom-style: solid;
+}
+
+/* ==========================================
+   PRISM — WORKSPACE DIVIDER CLEANUP
+   ========================================== */
+
+/* Remove unwanted decorative lines and shadows */
+.nl-dashboard hr,
+.nl-dashboard .nl-panel-divider,
+.nl-date-item,
+.nl-priority-item,
+.nl-deadline-item,
+.nl-event-item,
+.nl-task-row,
+.nl-notice-row,
+.nl-document-row,
+.nl-archive-row {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Remove separators between individual entries */
+.nl-date-item,
+.nl-priority-item,
+.nl-deadline-item,
+.nl-event-item,
+.nl-task-row,
+.nl-notice-row,
+.nl-document-row,
+.nl-archive-row {
+  border-bottom: 0 !important;
+}
+
+/* Remove decorative pseudo-elements */
+.nl-date-item::before,
+.nl-date-item::after,
+.nl-priority-item::before,
+.nl-priority-item::after,
+.nl-deadline-item::before,
+.nl-deadline-item::after,
+.nl-event-item::before,
+.nl-event-item::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Maintain comfortable spacing */
+.nl-date-list,
+.nl-priority-list,
+.nl-deadline-list,
+.nl-event-list {
+  gap: 12px;
+}
+  
