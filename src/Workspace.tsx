@@ -34,11 +34,13 @@ import {
     CheckCheck,
     CalendarClock,
     AlertTriangle,
+    Network,
 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { createWorker } from "tesseract.js";
 import "./Workspace.css";
+import KnowledgeGraph from "./KnowledgeGraph";
 
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
@@ -48,7 +50,7 @@ const AI_WORKER_URL =
  "https://noticelens-ai.mridulpanwar2101.workers.dev";
 
 
-type Page = "dashboard" | "notices" | "tasks" | "calendar" | "archive";
+type Page = "dashboard" | "notices" | "tasks" | "calendar" | "knowledge" | "archive";
 
 
 type EvidenceItem = {
@@ -394,6 +396,7 @@ const navigation: {
      { id: "notices", label: "Documents", icon: FileText },
      { id: "tasks", label: "My tasks", icon: ListTodo },
      { id: "calendar", label: "Calendar", icon: CalendarDays },
+     { id: "knowledge", label: "Knowledge Graph", icon: Network },
      { id: "archive", label: "Archive", icon: Archive },
 ];
 
@@ -2314,6 +2317,7 @@ const pageTitle: Record<Page, string> = {
 
     tasks: "Your tasks.",
     calendar: "Your calendar.",
+    knowledge: "Your knowledge graph.",
     archive: "Document archive.",
 };
 
@@ -2323,6 +2327,7 @@ const pageDescription: Record<Page, string> = {
     notices: "Your documents, intelligently organised.",
     tasks: "The actions that need your attention.",
     calendar: "Keep track of important dates.",
+    knowledge: "Explore connections across your documents, tasks and information.",
     archive: "Ask questions, explore ideas and understand your workspace.",
 };
 
@@ -2569,6 +2574,13 @@ return (
  </div>
 </section>
 
+ {page === "knowledge" && (
+     <KnowledgeGraph
+         notices={activeNotices}
+         tasks={modeTasks}
+         mode={workspaceMode}
+     />
+ )}
 
 {page === "dashboard" && (
  <>
