@@ -24,6 +24,11 @@ import {
   ClipboardList,
   GraduationCap,
   BriefcaseBusiness,
+  MessageSquare,
+  Send,
+  Bot,
+  UserRound,
+  PlusCircle,
 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -35,7 +40,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 const AI_WORKER_URL =
   "https://noticelens-ai.mridulpanwar2101.workers.dev";
 
-type Page = "dashboard" | "notices" | "tasks" | "calendar" | "archive";
+type Page = "dashboard" | "notices" | "tasks" | "calendar" | "archive" | "assistant";
 
 type EvidenceItem = {
   evidence: string;
@@ -325,6 +330,7 @@ const navigation: {
   { id: "tasks", label: "My tasks", icon: ListTodo },
   { id: "calendar", label: "Calendar", icon: CalendarDays },
   { id: "archive", label: "Archive", icon: Archive },
+  { id: "assistant", label: "AI Assistant", icon: MessageSquare },
 ];
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -1024,6 +1030,264 @@ function SavedAnalysis({
   );
 }
 
+type ChatRole = "user" | "assistant";
+type ChatMessage = {
+  id: string;
+  role: ChatRole;
+  content: string;
+  createdAt: number;
+};
+
+function AssistantPanel({
+  notices,
+  tasks,
+  mode,
+}: {
+  notices: Notice[];
+  tasks: Task[];
+  mode: WorkspaceMode;
+}) {
+  const storageKey = `prism-ai-chat-v1-${mode}`;
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [loadedStorageKey, setLoadedStorageKey] = useState("");
+  const [input, setInput] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState("");
+  const [useWorkspaceContext, setUseWorkspaceContext] = useState(true);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setLoadedStorageKey("");
+    try {
+      const saved = localStorage.getItem(storageKey);
+      const parsed = saved ? JSON.parse(saved) : [];
+      setMessages(Array.isArray(parsed) ? parsed.slice(-60) : []);
+    } catch {
+      setMessages([]);
+    }
+    setError("");
+    setLoadedStorageKey(storageKey);
+  }, [storageKey]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, isSending]);
+
+  useEffect(() => {
+    if (loadedStorageKey !== storageKey) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(messages.slice(-60)));
+    } catch (storageError) {
+      console.warn("PRISM chat history could not be saved:", storageError);
+    }
+  }, [messages, storageKey, loadedStorageKey]);
+
+  const sendMessage = async (preset?: string) => {
+    const prompt = (preset ?? input).trim();
+    if (!prompt || isSending) return;
+    if (prompt.length > 4000) {
+      setError("Please keep each message under 4,000 characters.");
+      return;
+    }
+
+    const userMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: "user",
+      content: prompt,
+      createdAt: Date.now(),
+    };
+    const nextMessages = [...messages, userMessage];
+    setMessages(nextMessages);
+    setInput("");
+    setError("");
+    setIsSending(true);
+
+    const documentContext = useWorkspaceContext
+      ? {
+          mode,
+          documents: notices.slice(0, 8).map((notice) => ({
+            title: notice.title,
+            date: notice.date,
+            content: notice.content.slice(0, 4500),
+            analysis: notice.analysis
+              ? {
+                  summary: notice.analysis.summary,
+                  deadlines: notice.analysis.deadlines.slice(0, 8),
+                  events: notice.analysis.events.slice(0, 8),
+                  tasks: notice.analysis.tasks.slice(0, 8),
+                  requirements: notice.analysis.requirements.slice(0, 8),
+                  eligibility: notice.analysis.eligibility.slice(0, 8),
+                }
+              : undefined,
+          })),
+          tasks: tasks.slice(0, 20).map((task) => ({
+            title: task.title,
+            detail: task.detail,
+            done: task.done,
+            sourceDocument: task.notice,
+          })),
+        }
+      : { mode, documents: [], tasks: [] };
+
+    try {
+      const response = await fetch(AI_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "chat",
+          messages: nextMessages.slice(-12).map(({ role, content }) => ({ role, content })),
+          context: documentContext,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || typeof result.reply !== "string") {
+        throw new Error(result.error || `AI request failed (${response.status}).`);
+      }
+      setMessages((current) => [
+        ...current,
+        {
+          id: crypto.randomUUID(),
+          role: "assistant",
+          content: result.reply.trim(),
+          createdAt: Date.now(),
+        },
+      ]);
+    } catch (sendError) {
+      setError(
+        sendError instanceof Error
+          ? sendError.message
+          : "PRISM could not reach its AI service. Please try again.",
+      );
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const startNewChat = () => {
+    if (messages.length > 0 && !window.confirm("Start a new conversation? This clears the saved chat for this workspace mode.")) return;
+    setMessages([]);
+    setError("");
+    setInput("");
+  };
+
+  const suggestions = useWorkspaceContext
+    ? [
+        "Summarise my saved documents.",
+        "What deadlines should I pay attention to?",
+        "Turn my pending tasks into a practical plan.",
+        "Explain the most important information in my workspace.",
+      ]
+    : [
+        "Help me plan my week.",
+        "Explain a difficult topic in simple terms.",
+        "Help me brainstorm a project.",
+        "Review and improve a piece of writing.",
+      ];
+
+  return (
+    <section className="prism-assistant">
+      <div className="prism-assistant-header">
+        <div className="prism-assistant-identity">
+          <span className="prism-assistant-mark"><Bot size={22} /></span>
+          <div>
+            <span className="nl-eyebrow">PRISM INTELLIGENCE</span>
+            <h2>AI Assistant</h2>
+            <p>General help, ideas and answers grounded in your workspace.</p>
+          </div>
+        </div>
+        <button className="prism-chat-new" onClick={startNewChat} type="button">
+          <PlusCircle size={16} /> New chat
+        </button>
+      </div>
+
+      <div className="prism-chat-toolbar">
+        <label className="prism-context-toggle">
+          <input
+            type="checkbox"
+            checked={useWorkspaceContext}
+            onChange={(event) => setUseWorkspaceContext(event.target.checked)}
+          />
+          <span>Use my workspace context</span>
+        </label>
+        <span className="prism-chat-mode">{mode === "education" ? "EDUCATION" : "BUSINESS"} MODE</span>
+      </div>
+
+      <div className="prism-chat-transcript" aria-live="polite">
+        {messages.length === 0 ? (
+          <div className="prism-chat-welcome">
+            <span className="prism-chat-welcome-icon"><Sparkles size={25} /></span>
+            <h3>What would you like to work on?</h3>
+            <p>
+              Ask a general question, explore an idea, or get help understanding
+              the documents and tasks saved in this workspace.
+            </p>
+            <div className="prism-chat-suggestions">
+              {suggestions.map((suggestion) => (
+                <button key={suggestion} type="button" onClick={() => sendMessage(suggestion)}>
+                  {suggestion}<ChevronRight size={14} />
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="prism-chat-messages">
+            {messages.map((message) => (
+              <article className={`prism-chat-message ${message.role}`} key={message.id}>
+                <span className="prism-chat-message-icon">
+                  {message.role === "assistant" ? <Bot size={17} /> : <UserRound size={16} />}
+                </span>
+                <div className="prism-chat-message-body">
+                  <strong>{message.role === "assistant" ? "PRISM AI" : "YOU"}</strong>
+                  <p>{message.content}</p>
+                </div>
+              </article>
+            ))}
+            {isSending && (
+              <div className="prism-chat-thinking"><span /><span /><span /> PRISM is thinking</div>
+            )}
+          </div>
+        )}
+        <div ref={bottomRef} />
+      </div>
+
+      {error && <p className="prism-chat-error" role="alert">{error}</p>}
+
+      <form
+        className="prism-chat-composer"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void sendMessage();
+        }}
+      >
+        <textarea
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              void sendMessage();
+            }
+          }}
+          placeholder="Message PRISM AI..."
+          rows={2}
+          maxLength={4000}
+          disabled={isSending}
+        />
+        <div className="prism-chat-composer-bottom">
+          <span>Enter to send · Shift + Enter for a new line</span>
+          <button type="submit" disabled={!input.trim() || isSending} aria-label="Send message">
+            <Send size={17} />
+          </button>
+        </div>
+      </form>
+      <p className="prism-chat-disclaimer">
+        AI can make mistakes. Verify important information against your original documents.
+        {useWorkspaceContext ? ` Context includes up to ${notices.length} saved documents and ${tasks.length} tasks.` : " Workspace context is turned off."}
+      </p>
+    </section>
+  );
+}
+
 function Workspace() {
   const [page, setPage] = useState<Page>("dashboard");
   const [calendarMonth, setCalendarMonth] = useState(() => {
@@ -1650,6 +1914,7 @@ function Workspace() {
     tasks: "Your tasks.",
     calendar: "Your calendar.",
     archive: "Document archive.",
+    assistant: "Your AI assistant.",
   };
 
   const pageDescription: Record<Page, string> = {
@@ -1657,7 +1922,8 @@ function Workspace() {
     notices: "Your documents, intelligently organised.",
     tasks: "The actions that need your attention.",
     calendar: "Keep track of important dates.",
-    archive: "Your previously archived documents.",
+    archive: "Ask questions, explore ideas and understand your workspace.",
+    assistant: "Ask anything, or let PRISM help you understand your saved information.",
   };
 
   if (!isLoaded) {
@@ -1829,6 +2095,15 @@ function Workspace() {
               </button>
             </div>
           </section>
+
+          {page === "assistant" && (
+            <AssistantPanel
+              key={workspaceMode}
+              notices={activeNotices}
+              tasks={modeTasks}
+              mode={workspaceMode}
+            />
+          )}
 
           {page === "dashboard" && (
             <>

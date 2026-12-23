@@ -1,48 +1,27 @@
-.prism-custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 27px;
-  height: 35px;
-  z-index: 100000;
-  pointer-events: none;
-  overflow: visible;
-  transform: translate(-1px, -1px);
-  transform-origin: 0 0;
-  will-change: transform;
-  mix-blend-mode: difference;
-}
+/* PRISM — use the native system cursor */
 
-.prism-custom-cursor.cursor-text {
-  width: 18px;
-  height: 36px;
-  transform: translate(-9px, -18px);
-}
-
-.prism-custom-cursor.cursor-hand {
-  width: 30px;
-  height: 38px;
-  transform: translate(-7px, -5px);
+.prism-pointer-cursor {
+  display: none !important;
 }
 
 body.prism-cursor-enabled,
 body.prism-cursor-enabled * {
-  cursor: none !important;
+  cursor: auto !important;
 }
 
-@media (pointer: coarse), (max-width: 760px) {
-  .prism-custom-cursor {
-    display: none !important;
-  }
+/* Preserve normal browser interaction cursors */
 
-  body.prism-cursor-enabled,
-  body.prism-cursor-enabled * {
-    cursor: auto !important;
-  }
+a,
+button,
+[role="button"],
+summary,
+label,
+select {
+  cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .prism-custom-cursor {
-    transition: none !important;
-  }
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
 }
