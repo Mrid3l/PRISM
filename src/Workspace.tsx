@@ -30,6 +30,10 @@ import {
     Bot,
     UserRound,
     PlusCircle,
+    Bell,
+    CheckCheck,
+    CalendarClock,
+    AlertTriangle,
 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -194,6 +198,18 @@ type WorkspaceData = {
      notices: Notice[];
      tasks: Task[];
      mode?: WorkspaceMode;
+};
+
+
+type PrismNotification = {
+    id: string;
+    title: string;
+    description: string;
+    kind: "overdue" | "deadline" | "event" | "task";
+    date: string;
+    noticeId: number;
+    noticeTitle: string;
+    taskId?: number;
 };
 
 
@@ -1473,6 +1489,8 @@ return;
 function Workspace() {
     const [page, setPage] = useState<Page>("dashboard");
     const [assistantOpen, setAssistantOpen] = useState(false);
+    const [notificationsOpen, setNotificationsOpen] = useState(false);
+    const [readNotificationIds, setReadNotificationIds] = useState<string[]>([]);
     const [calendarMonth, setCalendarMonth] = useState(() => {
      const today = new Date();
      return new Date(today.getFullYear(), today.getMonth(), 1);
@@ -1544,6 +1562,18 @@ useEffect(() => {
      cancelled = true;
  };
 }, []);
+
+
+useEffect(() => {
+ try {
+     const saved = localStorage.getItem(`prism-read-notifications-${workspaceMode}`);
+     const parsed: unknown = saved ? JSON.parse(saved) : [];
+     setReadNotificationIds(Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : []);
+ } catch {
+     setReadNotificationIds([]);
+ }
+ setNotificationsOpen(false);
+}, [workspaceMode]);
 
 
 useEffect(() => {
@@ -1708,6 +1738,9 @@ modeTasks.forEach((task) => {
 // Smart Dashboard calculations
 const today = new Date();
 const todayKey = dateKey(today);
+const calendarVisibleEntries = calendarEntries.filter(
+    (entry) => entry.endDate >= todayKey,
+);
 const nextWeek = new Date(
  today.getFullYear(),
  today.getMonth(),
@@ -1750,6 +1783,84 @@ const overdueTasks = pendingTasks
        getTaskDeadlineKey(b) || "",
      ),
  );
+
+
+const notificationItems: PrismNotification[] = calendarEntries.flatMap<PrismNotification>((entry) => {
+ const isOverdue = entry.endDate < todayKey;
+ const daysUntil = Math.round(
+     (new Date(`${entry.startDate}T00:00:00`).getTime() - new Date(`${todayKey}T00:00:00`).getTime()) / 86400000,
+ );
+
+ if (entry.kind === "task") {
+     const task = modeTasks.find((item) => item.id === entry.taskId);
+     if (!task || task.done) return [];
+     if (isOverdue) {
+         return [{ id: `overdue-${entry.id}`, title: "Task is overdue", description: `${entry.title} · ${entry.noticeTitle}`, kind: "overdue" as const, date: entry.startDate, noticeId: entry.noticeId, noticeTitle: entry.noticeTitle, taskId: entry.taskId }];
+     }
+     if (daysUntil >= 0 && daysUntil <= 7) {
+         return [{ id: `task-due-${entry.id}`, title: daysUntil === 0 ? "Task due today" : "Task coming up", description: `${entry.title} · ${entry.noticeTitle}`, kind: "task" as const, date: entry.startDate, noticeId: entry.noticeId, noticeTitle: entry.noticeTitle, taskId: entry.taskId }];
+     }
+     return [];
+ }
+
+ if (entry.kind === "deadline") {
+     if (isOverdue && daysUntil >= -3) {
+         return [{ id: `deadline-passed-${entry.id}`, title: "Deadline has passed", description: `${entry.title} · ${entry.noticeTitle}`, kind: "overdue" as const, date: entry.startDate, noticeId: entry.noticeId, noticeTitle: entry.noticeTitle }];
+     }
+     if (daysUntil >= 0 && daysUntil <= 7) {
+         return [{ id: `deadline-${entry.id}`, title: daysUntil === 0 ? "Deadline today" : "Upcoming deadline", description: `${entry.title} · ${entry.noticeTitle}`, kind: "deadline" as const, date: entry.startDate, noticeId: entry.noticeId, noticeTitle: entry.noticeTitle }];
+     }
+ }
+
+ if (entry.kind === "event" && entry.endDate >= todayKey && daysUntil >= 0 && daysUntil <= 3) {
+     return [{ id: `event-${entry.id}`, title: daysUntil === 0 ? "Event today" : "Upcoming event", description: `${entry.title} · ${entry.noticeTitle}`, kind: "event" as const, date: entry.startDate, noticeId: entry.noticeId, noticeTitle: entry.noticeTitle }];
+ }
+ return [];
+}).sort((a, b) => {
+ const priority = (item: PrismNotification) => item.kind === "overdue" ? 0 : item.kind === "deadline" ? 1 : 2;
+ return priority(a) - priority(b) || a.date.localeCompare(b.date);
+});
+
+const unreadNotificationCount = notificationItems.filter(
+ (item) => !readNotificationIds.includes(item.id),
+).length;
+
+const markNotificationRead = (id: string) => {
+ setReadNotificationIds((current) => {
+     const next = current.includes(id) ? current : [...current, id];
+     try {
+         localStorage.setItem(`prism-read-notifications-${workspaceMode}`, JSON.stringify(next));
+     } catch (error) {
+         console.warn("Could not save PRISM notification state:", error);
+     }
+     return next;
+ });
+};
+
+const markAllNotificationsRead = () => {
+ const allIds = notificationItems.map((item) => item.id);
+ setReadNotificationIds(allIds);
+ try {
+     localStorage.setItem(`prism-read-notifications-${workspaceMode}`, JSON.stringify(allIds));
+ } catch (error) {
+     console.warn("Could not save PRISM notification state:", error);
+ }
+};
+
+const openNotification = (item: PrismNotification) => {
+ markNotificationRead(item.id);
+ setNotificationsOpen(false);
+ if (item.taskId) {
+     setPage("tasks");
+     setSearch("");
+     return;
+ }
+ const [year, month] = item.date.split("-").map(Number);
+ setCalendarMonth(new Date(year, month - 1, 1));
+ setSelectedCalendarDate(item.date);
+ setPage("calendar");
+ setSearch("");
+};
 
 
 const recentNotices = [...activeNotices]
@@ -1801,14 +1912,14 @@ const calendarDays = Array.from({ length: 42 }, (_, index) => {
       key,
       isCurrentMonth: date.getMonth() === calendarMonth.getMonth(),
       isToday: key === dateKey(new Date()),
-      entries: calendarEntries.filter(
+      entries: calendarVisibleEntries.filter(
        (entry) => key >= entry.startDate && key <= entry.endDate,
       ),
  };
 });
 
 
-const selectedDayEntries = calendarEntries.filter(
+const selectedDayEntries = calendarVisibleEntries.filter(
  (entry) =>
       selectedCalendarDate >= entry.startDate &&
       selectedCalendarDate <= entry.endDate,
@@ -2335,6 +2446,60 @@ return (
           <span />
           {isSaving ? "SAVING" : storageError ? "SAVE ISSUE" : "SAVED"}
       </span>
+      <div className="prism-notification-wrap">
+       <button
+        type="button"
+        className={`prism-notification-trigger ${notificationsOpen ? "active" : ""}`}
+        onClick={() => setNotificationsOpen((open) => !open)}
+        aria-label={`Notifications${unreadNotificationCount ? `, ${unreadNotificationCount} unread` : ""}`}
+        aria-expanded={notificationsOpen}
+       >
+        <Bell size={18} />
+        {unreadNotificationCount > 0 && <span className="prism-notification-count">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}
+       </button>
+       {notificationsOpen && (
+        <section className="prism-notification-panel" aria-label="Notification centre">
+         <div className="prism-notification-heading">
+          <div>
+           <span className="nl-eyebrow">PRISM UPDATES</span>
+           <h3>Notifications</h3>
+          </div>
+          <button type="button" onClick={markAllNotificationsRead} disabled={unreadNotificationCount === 0}>
+           <CheckCheck size={14} /> Mark all read
+          </button>
+         </div>
+         <div className="prism-notification-list">
+          {notificationItems.length === 0 ? (
+           <div className="prism-notification-empty">
+            <Bell size={21} />
+            <strong>You're all caught up</strong>
+            <span>New deadlines and reminders will appear here.</span>
+           </div>
+          ) : notificationItems.map((item) => {
+           const isRead = readNotificationIds.includes(item.id);
+           const Icon = item.kind === "overdue" ? AlertTriangle : item.kind === "event" ? CalendarClock : item.kind === "task" ? CheckCheck : Clock3;
+           return (
+            <button
+             type="button"
+             className={`prism-notification-item ${isRead ? "is-read" : "is-unread"} ${item.kind === "overdue" ? "is-overdue" : ""}`}
+             key={item.id}
+             onClick={() => openNotification(item)}
+            >
+             <span className="prism-notification-icon"><Icon size={16} /></span>
+             <span className="prism-notification-copy">
+              <strong>{item.title}</strong>
+              <small>{item.description}</small>
+              <small>{formatCalendarDate(item.date)}</small>
+             </span>
+             {!isRead && <span className="prism-notification-unread-dot" />}
+            </button>
+           );
+          })}
+         </div>
+         <p className="prism-notification-footnote">Based on dates and tasks in your active {workspaceMode} workspace.</p>
+        </section>
+       )}
+      </div>
       <div className="nl-avatar">P</div>
      </div>
  </header>
@@ -3208,7 +3373,7 @@ return (
            opacity: 0.7,
         }}
        >
-        {calendarEntries.length} calendar entries from your saved notices and tasks.
+        {calendarVisibleEntries.length} upcoming calendar entries from your saved notices and tasks.
        </div>
    </section>
   )}
